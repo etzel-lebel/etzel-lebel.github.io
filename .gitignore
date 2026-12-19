@@ -1,0 +1,9 @@
+# Only the public page and its photos are published
+/*
+!/.gitignore
+!/index.html
+!/img/
+/img/*
+!/img/yeast-cakes.webp
+!/img/quiche-sweet-potato.jpeg
+!/img/quiche-mushrooms.jpeg
