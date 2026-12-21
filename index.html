@@ -45,7 +45,8 @@
   .hero{position:relative;min-height:78vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
   .hero-pics{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:4px;background:var(--bg)}
   .hero-pics img{width:100%;height:100%;min-height:0;object-fit:cover}
-  @media (min-width:700px){.hero-pics{grid-template-columns:repeat(4,1fr);grid-template-rows:1fr}}
+  .hero-pics img:first-child{grid-column:1/-1}
+  @media (min-width:700px){.hero-pics{grid-template-columns:repeat(3,1fr);grid-template-rows:1fr}.hero-pics img:first-child{grid-column:auto}}
   .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,20,15,.05) 30%,rgba(30,20,15,.78))}
   .hero .wrap{position:relative;z-index:1;padding-bottom:40px;width:100%}
   .hero h1{font-size:clamp(46px,13vw,76px);font-weight:400;letter-spacing:0}
@@ -134,12 +135,11 @@
 <body>
 
 <header class="hero">
-  <!-- תמונה ראשית משולבת: עוגות שמרים ושני קישים -->
+  <!-- תמונה ראשית משולבת: עוגות שמרים, קיש בטטה וקיגל -->
   <div class="hero-pics">
     <img src="img/yeast-cakes.webp" alt="עוגות שמרים">
     <img src="img/quiche-sweet-potato.jpeg" alt="קיש בטטה וגבינת עיזים">
     <img src="img/kugel-noodles.jpg" alt="קיגל איטריות">
-    <img src="img/quiche-mushrooms.jpeg" alt="קיש פטריות">
   </div>
   <div class="wrap">
     <h1>אצל לבל</h1>
