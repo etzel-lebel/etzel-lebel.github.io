@@ -166,7 +166,6 @@
     <h2>איסוף עצמי</h2>
     <div class="facts">
       <div class="fact"><b>כתובת לאיסוף</b>דוגית 14, משפחת לבל, הושעיה</div>
-      <a class="btn btn-wa" href="https://wa.me/972585990087" target="_blank" rel="noopener">להזמנות ברוך 058-5990087</a>
       <a class="btn btn-wa" href="https://wa.me/972528615085" target="_blank" rel="noopener">להזמנות זהבית 052-8615085</a>
     </div>
   </section>
@@ -218,7 +217,7 @@
   const BIT_LINK = "";
   const PAYBOX_LINK = "";
   // מספר הוואטסאפ, בפורמט בינלאומי בלי 0 בהתחלה
-  const WHATSAPP = "972585990087";
+  const WHATSAPP = "972528615085";
 
   // price: null = המחיר עוד לא נקבע
   const MENU = [
@@ -314,7 +313,7 @@
     const name = nameInput.value.trim();
     const notes = document.getElementById("notes").value.trim();
     const total = list.reduce((s,it) => s + (it.price||0)*qty[it.id], 0);
-    let msg = "שלום ברוך, אשמח להזמין מ\"אצל לבל\":\n";
+    let msg = "שלום זהבית, אשמח להזמין מ\"אצל לבל\":\n";
     msg += list.map(it => `• ${it.name} × ${qty[it.id]}`).join("\n");
     if(total) msg += `\n\nסה״כ: ${shek(total)}`;
     msg += `\n\nאיסוף עצמי`;
