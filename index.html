@@ -81,6 +81,7 @@
   .qty button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:22px;line-height:1;color:var(--ink);cursor:pointer}
   .qty button.plus{background:var(--ink);border-color:var(--ink);color:var(--cream)}
   .qty output{min-width:26px;text-align:center;font-weight:700;font-size:18px}
+  .sold{color:#a3271f;font-weight:700;font-size:16px;min-height:38px}
 
   /* מנה בלי תמונה: הטקסט בצד אחד והכמות בצד השני */
   .noimg{padding:14px 16px}
@@ -220,6 +221,7 @@
   const WHATSAPP = "972528615085";
 
   // price: null = המחיר עוד לא נקבע
+  // soldOut: true = מוצג "אזל מהמלאי" ואי אפשר להזמין. כשחוזר למלאי – למחוק
   const MENU = [
     { title: "קישים", note: "קוטר 20 ס״מ", items: [
       { id:"q1", name:"קיש פטריות", price:75, img:"img/quiche-mushrooms.jpeg" },
@@ -233,7 +235,7 @@
       { id:"l1", name:"כבד קצוץ", meta:"קופסה של 250 גרם", price:35 },
       { id:"s1", name:"מטבוחה", meta:"קופסה של 250 גרם", price:20 },
       { id:"f1", name:"דג מלוח פיקנטי עם פלפלים", meta:"קופסה של 250 גרם", price:27 },
-      { id:"f2", name:"הרינג בחרדל, בצל ושמיר", meta:"קופסה של 250 גרם", price:30 },
+      { id:"f2", name:"הרינג בחרדל, בצל ושמיר", meta:"קופסה של 250 גרם", price:30, soldOut:true },
     ]},
     { title: "עוגות שמרים", note: "", items: [
       { id:"c1", name:"עוגת שמרים שוקולד פרווה", price:50 },
@@ -262,11 +264,11 @@
               <h3>${it.name}</h3>
               ${it.meta ? `<div class="meta">${it.meta}</div>` : ""}
               <div class="price ${it.price==null?"soon":""}">${it.price==null ? "מחיר בקרוב" : shek(it.price)}</div>
-              <div class="qty">
+              ${it.soldOut ? `<div class="qty sold">אזל מהמלאי</div>` : `<div class="qty">
                 <button type="button" aria-label="הורדה" onclick="change('${it.id}',-1)">−</button>
                 <output id="o-${it.id}">0</output>
                 <button type="button" class="plus" aria-label="הוספה" onclick="change('${it.id}',1)">+</button>
-              </div>
+              </div>`}
             </div>
           </div>`).join("")}
       </div>`).join("");
